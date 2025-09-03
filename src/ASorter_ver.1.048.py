@@ -3,9 +3,9 @@ from PySide6.QtWidgets import (
     QFileDialog, QMessageBox, QProgressBar, QLabel, QMenuBar, QSizePolicy,
     QTextBrowser, QDialog
 )
-from PySide6.QtPrintSupport import QPrinter, QPrintDialog
+from PySide6.QtPrintSupport import QPrinter
 from PySide6.QtCore import Qt, QThread, Signal, QSize
-from PySide6.QtGui import QIcon, QAction, QResizeEvent, QPixmap
+from PySide6.QtGui import QIcon, QAction, QResizeEvent
 import os
 import shutil
 import datetime
@@ -384,7 +384,7 @@ class FileManagerApp(QWidget):
                 return os.path.join(sys._MEIPASS, relative_path)
             return os.path.join(os.path.abspath("."), relative_path)
 
-        icon_path = resource_path("./assets/64-Logo.ico")
+        icon_path = resource_path("assets/64-Logo.png")
         self.setWindowIcon(QIcon(icon_path))
         self.setWindowTitle("ASorter — Ver. 1.048")
         self.setGeometry(500, 150, 1024, 768)
@@ -986,7 +986,22 @@ class FileManagerApp(QWidget):
         user_guide_text = """
         <p style='font-size: 20pt;'>Керівництво користувача ASorter</p>
         <p style='font-size: 12pt; text-align: justify;'>Ласкаво просимо до керівництва користувача ASorter! Ця програма створена для зручного та ефективного управління файлами на вашому комп'ютері. Вона допоможе вам організувати файли, зменшити безлад і зробити вашу цифрову роботу більш ефективною.</p>
-
+        <p style='font-size: 14pt; text-align: justify; color: red'>⚠️ УВАГА!!!<p/>
+        <p style='font-size: 12pt; text-align: justify;'>Перед початком сортування:
+        <br>Сортування файлів змінює їхнє розташування на вашому комп’ютері. Ці зміни не можна скасувати, тому переконайтесь, що ви обрали правильну папку.
+        <br>Програма працює на основі вашого рішення, і розробник не несе відповідальності за можливі наслідки, зокрема:
+        <ul style="list-style-type: '-'; font-size: 12pt;">
+            <li>порушення роботи інших програм,</li>
+            <li>втрату доступу до файлів, які були пов’язані з іншими програмами,</li>
+            <li>зміну структури важливих системних папок.</li>
+        </ul>
+        <br>❗ Не рекомендується сортувати:
+        <ul style="list-style-type: '-'; font-size: 12pt;">
+            <li>системні папки Windows,</li>
+            <li>приховані службові файли,</li>
+            <li>робочі папки програм, які ви не створювали самостійно.</li>
+        </ul></p>
+        <p style='font-size: 14pt; text-align: justify; color: red'>Перед сортуванням переконайтесь, що ви працюєте з особистими файлами, які можна безпечно переміщати.</p>
         <p style='font-size: 16pt;'>Основні функції:</p>
         <ul>
             <li style='font-size: 12pt;'><b>📅 В папки за датою:</b> Ця функція сортує файли у папки, названі за датою їх створення, останньої модифікації або датою, знайденою безпосередньо в назві файлу (наприклад, "2023-10-26_photo.jpg" або "20231026_report.pdf").
@@ -999,19 +1014,56 @@ class FileManagerApp(QWidget):
                 <br><i><b>Коли використовувати:</b> Найкраще підходить для великих, неорганізованих папок, що містять змішані файли, де важлива як хронологія, так і тип файлу. Наприклад, для папки "Мої архіви" або "Робочі проекти", де ви хочете мати чітку структуру: рік/місяць/день/тип файлу.</i>
             </li>
         </ul>
-
         <p style='font-size: 16pt;'>Як користуватися програмою:</p>
         <ol>
-            <li style='font-size: 12pt;'><b>Вибір функції:</b> На головному екрані програми оберіть одну з трьох кнопок сортування, залежно від ваших потреб.</li>
+            <li style='font-size: 12pt;'><b>Вибір функції:</b> На головному екрані програми оберіть одну з трьох кнопок сортування, залежно від ваших потреб. Наприклад, обираємо функцію "В папки за датою":</li>
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/in_folders_by_date.png' alt='Сортування за датою' width='600' style="border: 2px solid #888; border-radius: 6px;">
+                    <div style="font-size: 12pt; font-style: italic;">Сортування файлів у папки за датою створення</div>
+                </div>
+            <br>
             <li style='font-size: 12pt;'><b>Вибір папки:</b> У діалоговому вікні, що з'явиться, оберіть папку на вашому комп'ютері, яку ви хочете відсортувати. Будьте уважні, обирайте лише ту папку, вміст якої ви плануєте змінити.</li>
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/unorganized_files_in_selected_folder.png' alt='Несортована папка' width='600'>
+                    <div style="font-size: 12pt; font-style: italic;">Папка із невідсортованими файлами</div>
+                </div>
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/select_folder_for_file_analysis.png' alt='Вибір папки для сортування' width='600'>                                    
+                    <div style="font-size: 12pt; font-style: italic;">Вибір папки для сортування</div>
+                </div>
+            <br>
             <li style='font-size: 12pt;'><b>Процес сортування:</b> Дочекайтеся завершення процесу сортування. Прогрес виконання буде відображатися в нижній частині головного вікна програми. Ви зможете бачити відсоток завершення операції.</li>
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/view_folder.png' alt='Сортування завершено' width='600'>
+                    <div style="font-size: 12pt; font-style: italic;">Процес сортування успішно завершено</div>
+                </div>
+            <br>
             <li style='font-size: 12pt;'><b>Завершення:</b> Після успішного завершення операції ви отримаєте повідомлення. Ви також зможете автоматично відкрити відсортовану папку для перегляду результатів.</li>
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/organized_by_date_1.png' alt='Сортування за датою' width='600'>
+                    <div style="font-size: 12pt; font-style: italic;">Файли відсортовано у папки за датою</div>
+                </div>
         </ol>
-
         <p style='font-size: 16pt;'>Додаткові можливості:</p>
         <ul>
-            <li style='font-size: 12pt;'><b>📊 Аналіз файлів:</b> За допомогою цієї функції ви можете отримати візуальну статистику типів файлів у вибраній папці у вигляді кругової діаграми. Це допоможе зрозуміти, які типи файлів переважають у ваших каталогах.</li>
-            <li style='font-size: 12pt;'><b>🌙 Змінити тему:</b> Перемикає інтерфейс програми між світлою та темною темою, дозволяючи налаштувати вигляд програми під ваші особисті вподобання та освітлення.</li>
+            <li style='font-size: 12pt;'><b>📊 Аналіз файлів:</b> За допомогою цієї функції ви можете отримати візуальну статистику типів файлів у вибраній папці у вигляді кругової діаграми. Це допоможе зрозуміти, які типи файлів переважають у ваших каталогах.
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/select_folder_for_file_analysis.png' alt='Вибір папки для сортування' width='600'>                                    
+                    <div style="font-size: 12pt; font-style: italic;">Вибір папки для сортування</div
+                </div>
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/file_analysis_completed.png' alt='Результат аналізу' width='600'>                                    
+                    <div style="font-size: 12pt; font-style: italic;">Проаналізовані файли в обраній папці</div>
+                </div></li>
+            <li style='font-size: 12pt;'><b>🌙 Змінити тему:</b> Перемикає інтерфейс програми між світлою та темною темою, дозволяючи налаштувати вигляд програми під ваші особисті вподобання та освітлення.
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/dark_theme.png' alt='Інтерфейс в темній темі' width='600'>
+                    <div style="font-size: 12pt; font-style: italic;">Інтерфейс програми в темній темі</div>
+                </div>
+                <div style="text-align: center; margin: 20px auto;">
+                    <img src='assets/light_theme.png' alt='Інтерфейс в тсвітлій темі' width='600'>                                    
+                    <div style="font-size: 12pt; font-style: italic;">Інтерфейс програми в світлій темі</div>
+                </div></li>
         </ul>
 
         <p style='font-size: 12pt; text-align: justify;'>Дякуємо за використання ASorter! Сподіваємося, програма буде максимально корисною та ефективною для вас, допомагаючи підтримувати порядок у ваших цифрових файлах.</p>
