@@ -1,6 +1,6 @@
 # ASorter
 **ASorter** — a smart desktop utility that helps you organize files into folders based on type, date, or custom rules. Designed for speed, clarity, and adaptability, it features a folder analyzer, theme switching, and a refined search algorithm to make file management intuitive and efficient.
-<div<div style="text-align: center;"><img src="src/assets/dark_theme.png" alt="ASorter UI in Dark Mode" width="500"></div>
+<div style="text-align: center;"><img src="src/assets/dark_theme.png" alt="ASorter UI in Dark Mode" width="500"></div>
 
 ## 👨‍💻 Developer Info
 Розробник: Artem Kucheriavyi (a.k.a cool_atom)
